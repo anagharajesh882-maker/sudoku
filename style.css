@@ -7,15 +7,15 @@ body {
 }
 
 h1 {
-    color: #333;
+    margin-top: 20px;
 }
 
-#sudoku-board {
+#sudoku-grid {
     display: grid;
     grid-template-columns: repeat(9, 50px);
     grid-template-rows: repeat(9, 50px);
-    border: 3px solid black;
-    margin-bottom: 20px;
+    border: 3px solid #333;
+    margin-top: 20px;
 }
 
 .cell {
@@ -24,20 +24,21 @@ h1 {
     border: 1px solid #ccc;
     text-align: center;
     font-size: 24px;
-    box-sizing: border-box;
 }
 
 .cell:nth-child(3n) {
-    border-right: 2px solid black;
+    border-right: 3px solid #333;
 }
 
 .cell:nth-child(9n) {
     border-right: none;
 }
 
-.row-3 .cell, .row-6 .cell {
-    border-bottom: 2px solid black;
+#sudoku-grid > .cell:nth-child(n+19):nth-child(-n+27),
+#sudoku-grid > .cell:nth-child(n+46):nth-child(-n+54) {
+    border-bottom: 3px solid #333;
 }
+
 
 input {
     width: 100%;
@@ -47,14 +48,9 @@ input {
     font-size: 24px;
 }
 
-button {
+#solve-btn {
+    margin-top: 20px;
     padding: 10px 20px;
-    font-size: 16px;
+    font-size: 18px;
     cursor: pointer;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-}
-
-button:hover {
-    background-color: #ddd;
 }
